@@ -29,7 +29,7 @@ Everything lives in the [Lt-Flash/opensips](https://github.com/Lt-Flash/opensips
 
 | branch | what |
 |---|---|
-| [`feature/hg-malloc-v3-final`](https://github.com/Lt-Flash/opensips/tree/feature/hg-malloc-v3-final) | OpenSIPS master (as of 2026-11-13) plus seven commits: a fix to the unit-test runner, which made the global context before the modules registered their slots in it; the allocator (its review fixes, the header state and checksum, debug checks, sanitizer hooks, memory-cgroup limits, unit tests with a fuzzer, and a section for reviewers), and one each for tm and dialog, which picked a transaction's timer set and the bucket of a profile without a value from address bits that are the same for every cell of an HG_MALLOC size class - so `timer_partitions` had no effect; and three that shorten the arena lock's holds - a cell's header names its block on 64-bit and SPARC builds, a private cache's spare half goes back grouped by block, and a refill takes whole block lists; proposed upstream as [OpenSIPS/opensips#4327](https://github.com/OpenSIPS/opensips/pull/4327) |
+| [`feature/hg-malloc-v3-final`](https://github.com/Lt-Flash/opensips/tree/feature/hg-malloc-v3-final) | OpenSIPS master (as of 2026-11-13) plus eight commits: a fix to the unit-test runner, which made the global context before the modules registered their slots in it; the allocator (its review fixes, the header state and checksum, debug checks, sanitizer hooks, memory-cgroup limits, unit tests with a fuzzer, and a section for reviewers), and one each for tm and dialog, which picked a transaction's timer set and the bucket of a profile without a value from address bits that are the same for every cell of an HG_MALLOC size class - so `timer_partitions` had no effect; and four that shorten the arena lock's holds - a cell's header names its block on 64-bit and SPARC builds, a private cache's spare half goes back grouped by block, a refill takes whole block lists, and a new block's headers are written with the lock let go; proposed upstream as [OpenSIPS/opensips#4327](https://github.com/OpenSIPS/opensips/pull/4327) |
 | [`feature/hg-malloc-v3-4.0`](https://github.com/Lt-Flash/opensips/tree/feature/hg-malloc-v3-4.0) | the allocator without its 2026-11-18 review fixes, with the tm and dialog commits, on the 4.0 branch (as of 2026-11-13), as a series of commits. It needs a 4.0 tree newer than the 4.0.3 release |
 | [`feature/hg-malloc-v3-4.0.x`](https://github.com/Lt-Flash/opensips/tree/feature/hg-malloc-v3-4.0.x) | the earlier 4.0 series, for the 4.0.1, 4.0.2 and 4.0.3 releases. It has the allocator only, without the tm and dialog commits, so under HG_MALLOC `timer_partitions` has no effect there |
 | [`hg_malloc`](https://github.com/Lt-Flash/opensips/tree/hg_malloc) | this documentation |
@@ -41,7 +41,7 @@ git remote add lt-flash https://github.com/Lt-Flash/opensips.git
 
 # a master tree
 git fetch lt-flash feature/hg-malloc-v3-final
-git cherry-pick FETCH_HEAD~7..FETCH_HEAD
+git cherry-pick FETCH_HEAD~8..FETCH_HEAD
 
 # a 4.0 tree newer than 4.0.3
 git fetch lt-flash feature/hg-malloc-v3-4.0

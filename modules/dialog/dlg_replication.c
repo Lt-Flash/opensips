@@ -932,7 +932,7 @@ int dlg_replicated_value(bin_packet_t *packet)
 		/* not created here yet, or already deleted: nothing to update,
 		 * as for the delete and cseq packets above */
 		LM_DBG("dialog not found (callid: |%.*s| [%u:%u]\n",
-				call_id.len, call_id.s, h_id, h_entry);
+				call_id.len, call_id.s, h_entry, h_id);
 		dlg_unlock(d_table, d_entry);
 		return 0;
 	}
@@ -944,7 +944,7 @@ int dlg_replicated_value(bin_packet_t *packet)
 
 	if (dlg->state == DLG_STATE_DELETED) {
 		LM_DBG("dialog already deleted (callid: |%.*s| [%u:%u]\n",
-				call_id.len, call_id.s, h_id, h_entry);
+				call_id.len, call_id.s, h_entry, h_id);
 		dlg_unlock(d_table, d_entry);
 		return 0;
 	}
